@@ -325,6 +325,77 @@ describe('WKD Checker', () => {
             assert.strictEqual(result.direct.policyCompliant, false);
         });
 
+        it('should validate key with multiple UIDs containing the target email and extraneous UIDs (Maxence scenario)', async () => {
+            const email = 'multiuids@example.localhost';
+
+            const { publicKey } = await openpgp.generateKey({
+                userIDs: [
+                    { name: 'Target User', email: 'multiuids@example.localhost' },
+                    { name: 'Alias User', email: 'alias@example.localhost' }
+                ],
+                format: 'binary'
+            });
+
+            nock(`https://${ADVANCED_DOMAIN}`).get(/.*/).query(true).reply(404);
+            nock(`https://${DOMAIN}`)
+                .get(`/.well-known/openpgpkey/policy`).reply(200, '')
+                .get(/\/hu\/.*/).query(true).reply(200, Buffer.from(publicKey));
+
+            const result = await checkKey(email);
+
+            assert.strictEqual(result.direct.valid, true, 'Overall key should be valid for transport');
+            assert.strictEqual(result.direct.emailInKey, true, 'emailInKey should be true (target email present)');
+        });
+
+        it('should validate key with multiple UIDs when all UIDs belong to the target email', async () => {
+            const email = 'sameemail@example.localhost';
+
+            const { publicKey } = await openpgp.generateKey({
+                userIDs: [
+                    { name: 'Work Profile', email: 'sameemail@example.localhost' },
+                    { name: 'Personal Profile', email: 'sameemail@example.localhost' }
+                ],
+                format: 'binary'
+            });
+
+            nock(`https://${ADVANCED_DOMAIN}`).get(/.*/).query(true).reply(404);
+            nock(`https://${DOMAIN}`)
+                .get(`/.well-known/openpgpkey/policy`).reply(200, '')
+                .get(/\/hu\/.*/).query(true).reply(200, Buffer.from(publicKey));
+
+            const result = await checkKey(email);
+
+            assert.strictEqual(result.direct.valid, true, 'Key should be valid');
+            assert.strictEqual(result.direct.emailInKey, true, 'emailInKey should be true');
+        });
+
+        it('should match email case-insensitively', async () => {
+            const email = 'casetest@example.localhost';
+
+            const { publicKey } = await openpgp.generateKey({
+                userIDs: [
+                    { name: 'Case Test', email: 'CaseTest@Example.Localhost' }
+                ],
+                format: 'binary'
+            });
+
+            nock(`https://${ADVANCED_DOMAIN}`).get(/.*/).query(true).reply(404);
+            nock(`https://${DOMAIN}`)
+                .get(`/.well-known/openpgpkey/policy`).reply(200, '')
+                .get(/\/hu\/.*/).query(true).reply(200, Buffer.from(publicKey));
+
+            const result = await checkKey(email);
+
+            assert.strictEqual(result.direct.valid, true);
+            assert.strictEqual(result.direct.emailInKey, true);
+        });
+
+        it('should throw WKDError if email format is invalid', async () => {
+            await assert.rejects(async () => {
+                await checkKey('not-an-email');
+            }, /Invalid e-mail address/);
+        });
+
     });
 
     describe('getKey', () => {

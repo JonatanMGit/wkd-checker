@@ -4,12 +4,12 @@
 
 Network Working Group                                            W. Koch
 Internet-Draft                                             g10 Code GmbH
-Intended status: Informational                          24 November 2025
-Expires: 28 May 2026
+Intended status: Informational                              22 July 2026
+Expires: 23 January 2027
 
 
                        OpenPGP Web Key Directory
-                  draft-koch-openpgp-webkey-service-21
+                  draft-koch-openpgp-webkey-service-22
 
 Abstract
 
@@ -33,11 +33,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 28 May 2026.
+   This Internet-Draft will expire on 23 January 2027.
 
 Copyright Notice
 
-   Copyright (c) 2025 IETF Trust and the persons identified as the
+   Copyright (c) 2026 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -53,9 +53,9 @@ Copyright Notice
 
 
 
-Koch                       Expires 28 May 2026                  [Page 1]
+Koch                     Expires 23 January 2027                [Page 1]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
 Table of Contents
@@ -72,7 +72,7 @@ Table of Contents
      4.5.  Policy Flags  . . . . . . . . . . . . . . . . . . . . . .  10
    5.  Security Considerations . . . . . . . . . . . . . . . . . . .  12
    6.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  12
-     6.1.  Well-Known URI  . . . . . . . . . . . . . . . . . . . . .  12
+     6.1.  Well-Known URI  . . . . . . . . . . . . . . . . . . . . .  13
    7.  Acknowledgments . . . . . . . . . . . . . . . . . . . . . . .  13
    8.  Normative References  . . . . . . . . . . . . . . . . . . . .  13
    Appendix A.  Sample Protocol Run  . . . . . . . . . . . . . . . .  13
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Koch                       Expires 28 May 2026                  [Page 2]
+Koch                     Expires 23 January 2027                [Page 2]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
    on good luck.  This is clearly not a secure way to setup an end-to-
@@ -165,9 +165,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                  [Page 3]
+Koch                     Expires 23 January 2027                [Page 3]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
    The so mapped local-part is hashed using the SHA-1 algorithm.  The
@@ -221,9 +221,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                  [Page 4]
+Koch                     Expires 23 January 2027                [Page 4]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
    *  the above constructed 32 octet string,
@@ -258,9 +258,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
    for the data but clients SHOULD also accept any other Content-Type.
    The server SHOULD NOT return an ASCII armored version of the key.
 
-   The server MUST serve a Policy Flags file as specified below.  That
-   file is even required if the Web Key Directory Update Protocol is not
-   supported.
+   The server MUST serve a Policy Flags file as specified in
+   Section 4.5, "Policy Flags".  That file is even required if the Web
+   Key Directory Update Protocol is not supported.
 
    The benefit of the advanced method is its greater flexibility in
    setting up the Web Key Directory in environments where more than one
@@ -277,9 +277,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                  [Page 5]
+Koch                     Expires 23 January 2027                [Page 5]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
 4.  Web Key Directory Update Protocol
@@ -310,9 +310,10 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
    Directory, she performs the following steps:
 
    1.  She retrieves a file which contains one line with the mail
-       address used to submit the key to the mail provider.  See below
-       for the syntax of that file.  For a mail address at the domain
-       "example.org" the URI of the file is
+       address used to submit the key to the mail provider.  See
+       Section 4.1, "Submission Address", for the syntax of that file.
+       For a mail address at the domain "example.org" the URI of the
+       file is
 
        WELLKNOWN/submission-address
 
@@ -332,10 +333,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-
-Koch                       Expires 28 May 2026                  [Page 6]
+Koch                     Expires 23 January 2027                [Page 6]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
    5.  A legitimate user will be able to decrypt the message because she
@@ -355,7 +355,7 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
        publication of her key.
 
    The message data structures used for the above protocol are specified
-   in detail below.
+   in the following sections.
 
 4.1.  The Submission Address
 
@@ -389,9 +389,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                  [Page 7]
+Koch                     Expires 23 January 2027                [Page 7]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
 4.3.  The Confirmation Request
@@ -445,9 +445,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                  [Page 8]
+Koch                     Expires 23 January 2027                [Page 8]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
    *  "nonce": The value is a string with a minimum length of 16 octets
@@ -501,9 +501,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                  [Page 9]
+Koch                     Expires 23 January 2027                [Page 9]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
    The user MUST send the confirmation response from her target mail
@@ -557,20 +557,20 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                 [Page 10]
+Koch                     Expires 23 January 2027               [Page 10]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
    The file contains keywords and optionally values, one per line with
    each line terminated by a LF or the sequence of CR and LF.  Empty
    lines and lines starting with a '#' character are considered comment
    lines.  A keyword is made up of lowercase letters, digits, hyphens,
-   or dots.  An underscore is allowed as a name space delimiters; see
-   below.  The first character must be a letter.  Keywords which are
-   defined to require a value are directly followed by a colon and then
-   after optional white space the value.  Clients MUST use case-
-   insensitive matching for the keyword.
+   or dots.  An underscore is allowed as a name space delimiter; see the
+   end of this section.  The first character must be a letter.  Keywords
+   which are defined to require a value are directly followed by a colon
+   and then after optional white space the value.  Clients MUST use
+   case-insensitive matching for the keyword.
 
    Currently defined keywords are:
 
@@ -613,9 +613,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                 [Page 11]
+Koch                     Expires 23 January 2027               [Page 11]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
 5.  Security Considerations
@@ -643,6 +643,12 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
    the specific User ID with the mail address of the provider is
    imported or send.
 
+   A client MUST follow redirects requested by the server as long as the
+   intermediate and final target are also using the https scheme.
+
+   A client MUST check that the received key has the requested User-Id
+   and MUST drop all other User-Ids found in the received key.
+
    A client MUST NOT accept a HTTP authentication challenge (HTTP code
    401) because the information in the Web Key Directory is public and
    needs no authentication.  Allowing an authentication challenge has
@@ -658,6 +664,16 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 6.  IANA Considerations
 
+
+
+
+
+
+Koch                     Expires 23 January 2027               [Page 12]
+
+Internet-Draft          OpenPGP Web Key Directory              July 2026
+
+
 6.1.  Well-Known URI
 
    IANA is requested to assign a well-known URI in the "Well-Known URIs"
@@ -666,13 +682,6 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
    URI suffix: openpgpkey
 
    Change controller: IETF
-
-
-
-Koch                       Expires 28 May 2026                 [Page 12]
-
-Internet-Draft          OpenPGP Web Key Directory          November 2025
-
 
    Specification document: This
 
@@ -713,6 +722,14 @@ Appendix A.  Sample Protocol Run
    The following non-normative example can be used by implementors as
    guidance.
 
+
+
+
+Koch                     Expires 23 January 2027               [Page 13]
+
+Internet-Draft          OpenPGP Web Key Directory              July 2026
+
+
    Note that GnuPG version 2.1.12 supports the key discovery described
    in version -00 of this document (auto-key-locate method "wkd").
    Version 2.1.16 can run the protocol described in this document but is
@@ -720,15 +737,6 @@ Appendix A.  Sample Protocol Run
    compatibility this example uses the Content-Type as required for
    versions of this protocol prior to -04; if the client knows that the
    server support -04 "vnd.gnupg.wkd" should be used.
-
-
-
-
-
-Koch                       Expires 28 May 2026                 [Page 13]
-
-Internet-Draft          OpenPGP Web Key Directory          November 2025
-
 
 A.1.  Sample Keys
 
@@ -773,17 +781,9 @@ A.2.  Sample Messages
 
 
 
-
-
-
-
-
-
-
-
-Koch                       Expires 28 May 2026                 [Page 14]
+Koch                     Expires 23 January 2027               [Page 14]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
      From: patrice.lumumba@example.net
@@ -837,9 +837,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                 [Page 15]
+Koch                     Expires 23 January 2027               [Page 15]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
      Content-Type: application/pgp-keys
@@ -893,9 +893,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                 [Page 16]
+Koch                     Expires 23 January 2027               [Page 16]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
      From: key-submission@example.net
@@ -949,9 +949,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                 [Page 17]
+Koch                     Expires 23 January 2027               [Page 17]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
      Content-Type: application/vnd.gnupg.wks
@@ -1005,9 +1005,9 @@ Internet-Draft          OpenPGP Web Key Directory          November 2025
 
 
 
-Koch                       Expires 28 May 2026                 [Page 18]
+Koch                     Expires 23 January 2027               [Page 18]
 
-Internet-Draft          OpenPGP Web Key Directory          November 2025
+Internet-Draft          OpenPGP Web Key Directory              July 2026
 
 
 Appendix B.  Changes Since -14
@@ -1061,4 +1061,4 @@ Author's Address
 
 
 
-Koch                       Expires 28 May 2026                 [Page 19]
+Koch                     Expires 23 January 2027               [Page 19]

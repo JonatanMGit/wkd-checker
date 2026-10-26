@@ -218,28 +218,28 @@ const checkKeyUrl = async (url: string, policy: string, options: RequestInit, em
         if (key) {
             const identities = await key.getUserIDs();
 
-            // Spec Section 5: "The mail provider MUST make sure to publish a key in a way that only the mail address belonging to the requested user is part of the User ID packets included in the returned key."
-            // "Other User ID packets and their associated binding signatures MUST be removed before publication."
-            result.emailInKey = identities.length > 0;
-            for (const id of identities) {
-                const match = id.match(/<(.+)>/);
-                const emailInId = match ? match[1] : id;
-                if (emailInId.trim() !== email) {
-                    result.emailInKey = false;
-                    break;
-                }
-            }
+            // Helper to extract email address from User ID string ("Name <email@domain>" or "email@domain")
+            const extractEmail = (id: string): string => {
+                const match = id.match(/<([^>]+)>/);
+                return (match ? match[1] : id).trim().toLowerCase();
+            };
+
+            const targetEmail = email.trim().toLowerCase();
+            const emailsInKey = identities.map(extractEmail);
+
+            // Spec Section 3.1 & Section 5: The key needs to carry a User ID packet with that mail address.
+            // Client MUST check that the received key has the requested User-Id and MUST drop all other User-Ids.
+            result.emailInKey = emailsInKey.includes(targetEmail);
 
             // Check policy compliance
             if (result.policy?.mailboxOnly && identities.length > 0) {
                 for (const id of identities) {
-                    // If mailbox-only, the ID MUST 
-                    const match = id.match(/<(.+)>/);
-                    const emailInId = match ? match[1] : id;
-                    const expected = [`<${emailInId.trim()}>`, emailInId.trim()];
+                    const emailInId = extractEmail(id);
+                    const expected = [`<${emailInId}>`, emailInId];
 
-                    if (!expected.includes(id.trim())) {
+                    if (!expected.includes(id.trim().toLowerCase())) {
                         result.policyCompliant = false;
+                        break;
                     }
                 }
             }
@@ -368,6 +368,10 @@ export const getKey = async (email: string): Promise<Uint8Array> => {
  * @returns {Promise<{ advanced: KeyCheckResult, direct: KeyCheckResult }>} Results for both lookup methods.
  */
 export const checkKey = async (email: string): Promise<{ advanced: KeyCheckResult, direct: KeyCheckResult }> => {
+    if (!validateEmail(email)) {
+        throw new WKDError('Invalid e-mail address.');
+    }
+
     const { advancedUrl, directUrl, advancedPolicyUrl, directPolicyUrl } = await generateWkdUrls(email);
 
     const options: RequestInit = {
